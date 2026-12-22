@@ -57,11 +57,65 @@ const otherWork = [
   },
 ];
 
+const marquee = [
+  'HTML', 'CSS', 'JavaScript', 'React', 'Next.js', 'Git', 'GitHub', 'Vercel',
+  'HTML', 'CSS', 'JavaScript', 'React', 'Next.js', 'Git', 'GitHub', 'Vercel',
+];
+
+const contacts = [
+  {
+    label: 'Email',
+    value: 'aramai7777@gmail.com',
+    href: 'mailto:aramai7777@gmail.com',
+    icon: (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+        <path d="m3 7 9 6 9-6" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Phone',
+    value: '01034331075',
+    href: 'tel:+201034331075',
+    icon: (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M6.6 3.5h2.2l1.5 3.8-1.9 1.4a11.5 11.5 0 0 0 5.4 5.4l1.4-1.9 3.8 1.5v2.2a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'GitHub',
+    value: 'aramai7777-bit',
+    href: 'https://github.com/aramai7777-bit',
+    icon: (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.88 1.52 2.32 1.08 2.88.82.09-.64.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.4 9.4 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'LinkedIn',
+    value: 'anas-mohamed',
+    href: 'https://linkedin.com/in/anas-mohamed-8b5ba03b0',
+    icon: (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4v11H3v-11Zm6.5 0h3.8v1.5h.05a4.2 4.2 0 0 1 3.75-2c4 0 4.75 2.5 4.75 5.75v5.75h-4v-5.1c0-1.22-.02-2.8-1.7-2.8-1.7 0-1.95 1.32-1.95 2.7v5.2h-4v-11Z" />
+      </svg>
+    ),
+  },
+];
+
 export default function Home() {
   return (
     <>
-      <div className="glow glow-a" aria-hidden="true" />
-      <div className="glow glow-b" aria-hidden="true" />
+      <div className="aura" aria-hidden="true">
+        <div className="grid-lines" />
+        <div className="blob blob-a" />
+        <div className="blob blob-b" />
+        <div className="blob blob-c" />
+      </div>
+      <div className="progress" id="progress" aria-hidden="true" />
 
       <header className="nav">
         <a className="brand" href="#top" aria-label="Home">
@@ -74,35 +128,38 @@ export default function Home() {
           <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
         </nav>
-        <a className="btn btn-ghost btn-sm" href="/Anas-Mohamed-Abdallah-CV.pdf" download>
+        <a className="btn btn-ghost btn-sm" href="./Anas-Mohamed-Abdallah-CV.pdf" download>
           CV
         </a>
       </header>
 
       <main id="top">
         <section className="hero">
-          <span className="pill">
+          <span className="pill intro">
             <span className="dot" aria-hidden="true" /> Open to front-end work
           </span>
-          <h1>
+          <h1 className="intro" style={{ '--d': '60ms' }}>
             Anas Mohamed
             <br />
             <span className="grad">Abdallah</span>
           </h1>
-          <p className="role">Front-End Developer · Computer Science student</p>
-          <p className="lede">
+          <p className="role intro" style={{ '--d': '120ms' }}>
+            <span className="typed" id="typed">Front-End Developer</span>
+            <span className="caret" aria-hidden="true" />
+          </p>
+          <p className="lede intro" style={{ '--d': '180ms' }}>
             I build responsive web interfaces with HTML, CSS, JavaScript, React and Next.js — from a
             seven-member team website to apps with charts, saved progress and keyboard shortcuts.
           </p>
-          <div className="cta">
+          <div className="cta intro" style={{ '--d': '240ms' }}>
             <a className="btn btn-solid" href="#work">
               See my work
             </a>
-            <a className="btn btn-ghost" href="/Anas-Mohamed-Abdallah-CV.pdf" download>
+            <a className="btn btn-ghost" href="./Anas-Mohamed-Abdallah-CV.pdf" download>
               Download CV
             </a>
           </div>
-          <dl className="stats">
+          <dl className="stats intro" style={{ '--d': '300ms' }}>
             <div>
               <dt>6</dt>
               <dd>projects published</dd>
@@ -118,14 +175,22 @@ export default function Home() {
           </dl>
         </section>
 
+        <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {marquee.map((m, i) => (
+            <span key={i}>{m}</span>
+          ))}
+          </div>
+        </div>
+
         <section id="work" className="section">
-          <div className="section-head">
+          <div className="section-head reveal">
             <h2>Selected work</h2>
             <p>Four projects I keep pinned. Three of them run live in the browser.</p>
           </div>
           <div className="grid">
-            {projects.map((p) => (
-              <article className="card project" key={p.title}>
+            {projects.map((p, i) => (
+              <article className="card project reveal" key={p.title} style={{ '--d': `${i * 80}ms` }}>
                 <div className="project-top">
                   <span className="num">{p.n}</span>
                   <ul className="tags">
@@ -150,7 +215,7 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="other">
+          <div className="other reveal">
             <h3 className="other-title">Other work</h3>
             <ul>
               {otherWork.map((o) => (
@@ -166,22 +231,22 @@ export default function Home() {
         </section>
 
         <section id="about" className="section">
-          <div className="section-head">
+          <div className="section-head reveal">
             <h2>About</h2>
           </div>
           <div className="about">
-            <p>
+            <p className="reveal">
               I am a front-end developer from Egypt and a third-year computer science student at the
               Faculty of Science, Zagazig University. I started with HTML and CSS, moved on to
               JavaScript, and now build with React and Next.js.
             </p>
-            <p>
+            <p className="reveal" style={{ '--d': '60ms' }}>
               I like the part of the work where the interface has to hold up: a layout that survives a
               phone screen, a form that tells you what went wrong, a game that keeps score. Most of what
               I have built is public on GitHub, and I work in Git and GitHub daily, including shared
               repositories on team projects.
             </p>
-            <ul className="facts">
+            <ul className="facts reveal" style={{ '--d': '120ms' }}>
               <li>
                 <span>Based in</span> Egypt
               </li>
@@ -199,17 +264,17 @@ export default function Home() {
         </section>
 
         <section id="skills" className="section">
-          <div className="section-head">
+          <div className="section-head reveal">
             <h2>Skills</h2>
             <p>What I actually use, not a list of everything I have read about.</p>
           </div>
           <div className="skills">
-            {skills.map((s) => (
-              <div className="skill-row" key={s.label}>
+            {skills.map((s, i) => (
+              <div className="skill-row reveal" key={s.label} style={{ '--d': `${i * 70}ms` }}>
                 <h3>{s.label}</h3>
                 <ul className="tags">
-                  {s.items.map((i) => (
-                    <li key={i}>{i}</li>
+                  {s.items.map((i2) => (
+                    <li key={i2}>{i2}</li>
                   ))}
                 </ul>
               </div>
@@ -218,10 +283,10 @@ export default function Home() {
         </section>
 
         <section className="section">
-          <div className="section-head">
+          <div className="section-head reveal">
             <h2>Education</h2>
           </div>
-          <div className="edu">
+          <div className="edu reveal">
             <div>
               <h3>B.Sc. in Computer Science</h3>
               <p>Faculty of Science, Zagazig University — Egypt</p>
@@ -231,45 +296,37 @@ export default function Home() {
         </section>
 
         <section id="contact" className="section">
-          <div className="contact">
+          <div className="contact reveal">
             <div>
               <h2>Let’s work together</h2>
               <p>
                 I am looking for a junior front-end role or an internship where I can keep building
-                interfaces with React and Next.js. The fastest way to reach me is email.
+                interfaces with React and Next.js. Email or phone is the fastest way to reach me.
               </p>
             </div>
             <div className="contact-links">
-              <a className="contact-link" href="mailto:aramai7777@gmail.com">
-                <span>Email</span>
-                aramai7777@gmail.com
-              </a>
-              <a
-                className="contact-link"
-                href="https://github.com/aramai7777-bit"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span>GitHub</span>
-                aramai7777-bit
-              </a>
-              <a
-                className="contact-link"
-                href="https://linkedin.com/in/anas-mohamed-8b5ba03b0"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span>LinkedIn</span>
-                anas-mohamed
-              </a>
+              {contacts.map((c) => (
+                <a
+                  className="contact-link"
+                  key={c.label}
+                  href={c.href}
+                  {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+                >
+                  <span className="contact-icon">{c.icon}</span>
+                  <span className="contact-text">
+                    <span>{c.label}</span>
+                    <strong>{c.value}</strong>
+                  </span>
+                </a>
+              ))}
             </div>
           </div>
         </section>
       </main>
 
       <footer className="footer">
-        <span>© {new Date().getFullYear()} Anas Mohamed Abdallah</span>
-        <a href="/Anas-Mohamed-Abdallah-CV.pdf" download>
+        <span>© 2026 Anas Mohamed Abdallah</span>
+        <a href="./Anas-Mohamed-Abdallah-CV.pdf" download>
           Download CV
         </a>
       </footer>
