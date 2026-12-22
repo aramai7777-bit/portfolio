@@ -1,0 +1,622 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#08090d"/><title>Anas Mohamed Abdallah — Front-End Developer</title><meta name="description" content="Front-end developer from Egypt building responsive web interfaces with HTML, CSS, JavaScript, React and Next.js."/><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d13'/%3E%3Cpath d='M14 46 L32 18 L50 46' fill='none' stroke='%235eead4' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M23 38 H41' fill='none' stroke='%235eead4' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"/><style>:root {
+  --bg: #08090d;
+  --bg-soft: #0b0d13;
+  --panel: rgba(255, 255, 255, 0.028);
+  --panel-hover: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #e9ecf3;
+  --muted: #98a2b3;
+  --teal: #5eead4;
+  --indigo: #818cf8;
+  --max: 1080px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(94, 234, 212, 0.25);
+}
+
+/* ambient glows */
+.glow {
+  position: fixed;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+}
+.glow-a {
+  width: 620px;
+  height: 620px;
+  top: -260px;
+  left: -120px;
+  background: radial-gradient(circle, rgba(94, 234, 212, 0.16), transparent 65%);
+}
+.glow-b {
+  width: 560px;
+  height: 560px;
+  top: 60px;
+  right: -200px;
+  background: radial-gradient(circle, rgba(129, 140, 248, 0.14), transparent 65%);
+}
+
+/* nav */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 18px 24px;
+  backdrop-filter: blur(14px);
+  background: linear-gradient(to bottom, rgba(8, 9, 13, 0.86), rgba(8, 9, 13, 0.5));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #08120f;
+  background: linear-gradient(135deg, var(--teal), var(--indigo));
+}
+
+.brand-text {
+  font-size: 15px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 22px;
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.nav-links a:hover {
+  color: var(--text);
+}
+
+/* buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn-solid {
+  color: #06110e;
+  background: linear-gradient(135deg, var(--teal), #7dd3fc);
+  box-shadow: 0 10px 30px -12px rgba(94, 234, 212, 0.55);
+}
+.btn-ghost {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.02);
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+/* layout */
+main {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 88px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.section-head {
+  margin-bottom: 40px;
+  max-width: 620px;
+}
+
+.section-head h2 {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 3.4vw, 34px);
+  letter-spacing: -0.02em;
+  font-weight: 650;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+/* hero */
+.hero {
+  padding: 96px 0 104px;
+  max-width: 820px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 13px;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.16);
+}
+
+.hero h1 {
+  margin: 26px 0 14px;
+  font-size: clamp(44px, 8vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+
+.grad {
+  background: linear-gradient(100deg, var(--teal), #7dd3fc 45%, var(--indigo));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.role {
+  margin: 0 0 20px;
+  font-size: 17px;
+  color: #c7d0dd;
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  margin: 0 0 34px;
+  max-width: 620px;
+  font-size: 17px;
+  color: var(--muted);
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 44px;
+  margin: 52px 0 0;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+.stats dt {
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.stats dd {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card {
+  position: relative;
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--panel);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.card:hover {
+  border-color: var(--border-strong);
+  background: var(--panel-hover);
+  transform: translateY(-2px);
+}
+
+.project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.num {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 3px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+  color: #b7c1d1;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.project h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  letter-spacing: -0.015em;
+  font-weight: 620;
+}
+
+.project p {
+  margin: 0 0 20px;
+  font-size: 14.6px;
+  color: var(--muted);
+}
+
+.links {
+  display: flex;
+  gap: 18px;
+  font-size: 13.5px;
+  font-weight: 550;
+}
+
+.links a {
+  color: var(--teal);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+}
+.links a:hover {
+  border-bottom-color: rgba(94, 234, 212, 0.5);
+}
+
+/* other work */
+.other {
+  margin-top: 34px;
+  padding: 24px 26px;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+}
+
+.other-title {
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.other ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.other li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.other li a {
+  color: var(--text);
+  font-weight: 550;
+}
+.other li a:hover {
+  color: var(--teal);
+}
+
+/* about */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.about > p {
+  margin: 0;
+  font-size: 16.5px;
+  color: #c3ccda;
+}
+.about > p + p {
+  margin-top: 16px;
+}
+
+.facts {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin: 0;
+  padding: 4px 0 0;
+  list-style: none;
+  display: grid;
+  gap: 16px;
+  font-size: 14.5px;
+}
+
+.facts li {
+  display: grid;
+  gap: 3px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--text);
+}
+.facts li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.facts span {
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+/* skills */
+.skills {
+  display: grid;
+  gap: 2px;
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.skill-row:first-child {
+  padding-top: 0;
+}
+.skill-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.skill-row h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--muted);
+}
+
+.skill-row .tags li {
+  font-size: 13px;
+  padding: 5px 12px;
+  color: #d3dae5;
+}
+
+/* education */
+.edu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.edu h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+}
+
+.edu p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.edu-when {
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+  border: 1px solid rgba(94, 234, 212, 0.28);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+/* contact */
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 44px;
+  padding: 40px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: linear-gradient(140deg, rgba(94, 234, 212, 0.07), rgba(129, 140, 248, 0.06) 60%, transparent);
+}
+
+.contact h2 {
+  margin: 0 0 12px;
+  font-size: clamp(24px, 3vw, 30px);
+  letter-spacing: -0.02em;
+  font-weight: 650;
+}
+
+.contact p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+.contact-links {
+  display: grid;
+  gap: 10px;
+  align-content: center;
+}
+
+.contact-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(8, 9, 13, 0.5);
+  font-size: 15px;
+  font-weight: 550;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.contact-link:hover {
+  border-color: rgba(94, 234, 212, 0.4);
+  background: rgba(94, 234, 212, 0.06);
+}
+.contact-link span {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+  font-weight: 500;
+}
+
+/* footer */
+.footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 34px 24px 54px;
+  border-top: 1px solid rgba(255, 255, 255, 0.055);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.footer a:hover {
+  color: var(--teal);
+}
+
+/* responsive */
+@media (max-width: 860px) {
+  .nav-links {
+    display: none;
+  }
+  .nav {
+    justify-content: space-between;
+  }
+  .grid,
+  .about,
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .facts {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 8px;
+  }
+  .section {
+    padding: 64px 0;
+  }
+  .hero {
+    padding: 64px 0 72px;
+  }
+  .stats {
+    gap: 28px;
+  }
+  .skill-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .contact {
+    padding: 28px;
+  }
+}
+</style></head><body><div class="glow glow-a" aria-hidden="true"></div><div class="glow glow-b" aria-hidden="true"></div><header class="nav"><a class="brand" href="#top" aria-label="Home"><span class="brand-mark">AM</span><span class="brand-text">Anas Mohamed</span></a><nav class="nav-links" aria-label="Sections"><a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><a class="btn btn-ghost btn-sm" href="./Anas-Mohamed-Abdallah-CV.pdf" download="">CV</a></header><main id="top"><section class="hero"><span class="pill"><span class="dot" aria-hidden="true"></span> Open to front-end work</span><h1>Anas Mohamed<br/><span class="grad">Abdallah</span></h1><p class="role">Front-End Developer · Computer Science student</p><p class="lede">I build responsive web interfaces with HTML, CSS, JavaScript, React and Next.js — from a seven-member team website to apps with charts, saved progress and keyboard shortcuts.</p><div class="cta"><a class="btn btn-solid" href="#work">See my work</a><a class="btn btn-ghost" href="./Anas-Mohamed-Abdallah-CV.pdf" download="">Download CV</a></div><dl class="stats"><div><dt>6</dt><dd>projects published</dd></div><div><dt>3</dt><dd>live demos</dd></div><div><dt>7</dt><dd>person team project</dd></div></dl></section><section id="work" class="section"><div class="section-head"><h2>Selected work</h2><p>Four projects I keep pinned. Three of them run live in the browser.</p></div><div class="grid"><article class="card project"><div class="project-top"><span class="num">01</span><ul class="tags"><li>Next.js</li><li>React</li><li>JavaScript</li></ul></div><h3>Quran Recitations</h3><p>Next.js app for reading the Quran and listening to reciters, with a search assistant that finds a surah or a verse by name.</p><div class="links"><a href="https://quran-3-h79n-nine.vercel.app" target="_blank" rel="noreferrer">Live demo <span aria-hidden="true">↗</span></a><a href="https://github.com/aramai7777-bit/QURAN--3" target="_blank" rel="noreferrer">Code <span aria-hidden="true">↗</span></a></div></article><article class="card project"><div class="project-top"><span class="num">02</span><ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul></div><h3>Monthly Expense Tracker</h3><p>Arabic budget app that tracks monthly income and spending, with a category pie chart, filtering and delete, and saved data between visits.</p><div class="links"><a href="https://expense-app7777.vercel.app" target="_blank" rel="noreferrer">Live demo <span aria-hidden="true">↗</span></a><a href="https://github.com/aramai7777-bit/expense-app7777" target="_blank" rel="noreferrer">Code <span aria-hidden="true">↗</span></a></div></article><article class="card project"><div class="project-top"><span class="num">03</span><ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul></div><h3>Puzzle &amp; 24 Game</h3><p>Four playable games in the browser: the 24 game, a quick-maths quiz, number patterns and a magic square, with the game logic written in JavaScript.</p><div class="links"><a href="https://puzzle-ilearn2.vercel.app" target="_blank" rel="noreferrer">Live demo <span aria-hidden="true">↗</span></a><a href="https://github.com/aramai7777-bit/puzzle" target="_blank" rel="noreferrer">Code <span aria-hidden="true">↗</span></a></div></article><article class="card project"><div class="project-top"><span class="num">04</span><ul class="tags"><li>HTML</li><li>CSS</li><li>Team project</li></ul></div><h3>Catopia</h3><p>Multi-page cat-themed website built with a seven-member team, “Team sudo”: shared layout, page styling, content cards and a contact form.</p><div class="links"><a href="https://github.com/aramai7777-bit/catopia-main" target="_blank" rel="noreferrer">Code <span aria-hidden="true">↗</span></a></div></article></div><div class="other"><h3 class="other-title">Other work</h3><ul><li><a href="https://github.com/aramai7777-bit/tasks-for-html-" target="_blank" rel="noreferrer">HTML Practice <span aria-hidden="true">↗</span></a><span>38 graded exercises in three levels, with live preview, instant checking and saved progress.</span></li><li><a href="https://github.com/aramai7777-bit/web-corse" target="_blank" rel="noreferrer">iLearn Landing Page <span aria-hidden="true">↗</span></a><span>Landing page for a 20-episode Arabic HTML course, in pure HTML, CSS and JavaScript.</span></li></ul></div></section><section id="about" class="section"><div class="section-head"><h2>About</h2></div><div class="about"><p>I am a front-end developer from Egypt and a third-year computer science student at the Faculty of Science, Zagazig University. I started with HTML and CSS, moved on to JavaScript, and now build with React and Next.js.</p><p>I like the part of the work where the interface has to hold up: a layout that survives a phone screen, a form that tells you what went wrong, a game that keeps score. Most of what I have built is public on GitHub, and I work in Git and GitHub daily, including shared repositories on team projects.</p><ul class="facts"><li><span>Based in</span> Egypt</li><li><span>Studying</span> B.Sc. Computer Science, Zagazig University</li><li><span>Focus</span> Front-end interfaces and interactive web apps</li><li><span>Looking for</span> Junior front-end roles and internships</li></ul></div></section><section id="skills" class="section"><div class="section-head"><h2>Skills</h2><p>What I actually use, not a list of everything I have read about.</p></div><div class="skills"><div class="skill-row"><h3>Markup &amp; styling</h3><ul class="tags"><li>HTML</li><li>CSS</li><li>Responsive layout</li></ul></div><div class="skill-row"><h3>Programming</h3><ul class="tags"><li>JavaScript</li></ul></div><div class="skill-row"><h3>Framework</h3><ul class="tags"><li>React</li><li>Next.js</li></ul></div><div class="skill-row"><h3>Workflow</h3><ul class="tags"><li>Git</li><li>GitHub</li><li>Vercel</li></ul></div></div></section><section class="section"><div class="section-head"><h2>Education</h2></div><div class="edu"><div><h3>B.Sc. in Computer Science</h3><p>Faculty of Science, Zagazig University — Egypt</p></div><span class="edu-when">Third year</span></div></section><section id="contact" class="section"><div class="contact"><div><h2>Let’s work together</h2><p>I am looking for a junior front-end role or an internship where I can keep building interfaces with React and Next.js. The fastest way to reach me is email.</p></div><div class="contact-links"><a class="contact-link" href="mailto:aramai7777@gmail.com"><span>Email</span>aramai7777@gmail.com</a><a class="contact-link" href="https://github.com/aramai7777-bit" target="_blank" rel="noreferrer"><span>GitHub</span>aramai7777-bit</a><a class="contact-link" href="https://linkedin.com/in/anas-mohamed-8b5ba03b0" target="_blank" rel="noreferrer"><span>LinkedIn</span>anas-mohamed</a></div></div></section></main><footer class="footer"><span>© 2026 Anas Mohamed Abdallah</span><a href="./Anas-Mohamed-Abdallah-CV.pdf" download="">Download CV</a></footer></body></html>
